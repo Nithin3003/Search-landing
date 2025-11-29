@@ -1,4 +1,4 @@
-# Vercel Deployment Guide for StudySearch
+to# Vercel Deployment Guide for StudySearch
 
 ## Prerequisites
 
@@ -36,11 +36,7 @@ In Vercel project settings, add these environment variables:
 
 **Required Variables:**
 
-```
-RESEND_API_KEY=re_KB7xCGWV_PYwUvwWuL6zUhGXkYrgotnVi
-MONGODB_URI=mongodb+srv://nithin:nithin@cluster0.wob2cfi.mongodb.net/Studeysearch?retryWrites=true&w=majority&appName=Cluster0
-NEXT_PUBLIC_APP_URL=https://your-domain.vercel.app
-```
+
 
 **Important:**
 
