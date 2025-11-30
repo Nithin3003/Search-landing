@@ -57,7 +57,7 @@ export function HeroSection() {
         >
           <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8" asChild>
             <Link href="#waitlist">
-              Join Waitlist & Get 50% Off
+              Get Early Access
               <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </Button>

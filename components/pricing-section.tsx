@@ -9,28 +9,52 @@ const plans = [
     name: "Free",
     price: "₹0",
     period: "forever",
-    description: "Perfect for trying out Unified Search",
-    features: ["10 searches per day", "Basic results", "All 4 sources"],
-    cta: "Get Started Free",
+    description: "Test the platform risk-free",
+    badge: "Try First",
+    features: [
+      "GitHub code search only",
+      "10 searches per day",
+      "Preview locked features",
+      "No credit card required"
+    ],
+    cta: "Start Free",
     popular: false,
+    highlight: "YouTube, Papers & Datasets Locked",
   },
   {
-    name: "Premium",
-    price: "₹48",
+    name: "Student",
+    price: "₹59",
     period: "/month",
-    description: "For serious students and researchers",
-    features: ["100 searches per day", "Ad-free experience", "AI Recommendations", "Priority support"],
-    cta: "Get Premium",
+    description: "Perfect for students and learners",
+    badge: "Most Popular",
+    features: [
+      "100 searches per month",
+      "All 4 sources unlocked",
+      "YouTube + GitHub + Scholar + Kaggle",
+      "Ad-free experience",
+      "Cancel anytime"
+    ],
+    cta: "Get Started",
     popular: true,
+    highlight: "₹2 per day • Flexible billing",
   },
   {
-    name: "Pro",
-    price: "₹89",
-    period: "/month",
-    description: "For power users and teams",
-    features: ["Unlimited searches", "API access", "Advanced filters", "Custom integrations", "Dedicated support"],
-    cta: "Go Pro",
+    name: "Credit Pack",
+    price: "₹200",
+    period: "one-time",
+    description: "Pay once, use forever",
+    badge: "Best Value",
+    features: [
+      "500 search credits",
+      "No expiration date",
+      "All 4 sources unlocked",
+      "One-time payment via UPI",
+      "Perfect for exam preparation",
+      "50% founder discount"
+    ],
+    cta: "Buy Credits",
     popular: false,
+    highlight: "₹0.40 per search • Pay once, own forever",
   },
 ]
 
@@ -47,7 +71,7 @@ export function PricingSection() {
         >
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Simple, Transparent Pricing</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Choose the plan that fits your learning journey.
+            Choose the plan that fits your needs. No hidden fees.
           </p>
         </motion.div>
 
@@ -63,9 +87,9 @@ export function PricingSection() {
             >
               {plan.popular && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-                  <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-accent to-chart-2 text-primary-foreground text-xs font-medium">
+                  <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-linear-to-r from-accent to-chart-2 text-primary-foreground text-xs font-medium">
                     <Sparkles className="w-3 h-3" />
-                    Most Popular
+                    {plan.badge}
                   </div>
                 </div>
               )}
@@ -76,7 +100,7 @@ export function PricingSection() {
                 }`}
               >
                 {plan.popular && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-chart-2/10 rounded-2xl" />
+                  <div className="absolute inset-0 bg-linear-to-br from-accent/10 to-chart-2/10 rounded-2xl" />
                 )}
 
                 <div className="relative">
@@ -96,10 +120,16 @@ export function PricingSection() {
                     ))}
                   </ul>
 
+                  {plan.highlight && (
+                    <div className="mb-4 px-3 py-2 rounded-lg bg-accent/10 border border-accent/20">
+                      <p className="text-xs text-accent font-medium text-center">{plan.highlight}</p>
+                    </div>
+                  )}
+
                   <Button
                     className={`w-full ${
                       plan.popular
-                        ? "bg-gradient-to-r from-accent to-chart-2 text-primary-foreground hover:opacity-90"
+                        ? "bg-linear-to-r from-accent to-chart-2 text-primary-foreground hover:opacity-90"
                         : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                     }`}
                   >
@@ -118,7 +148,7 @@ export function PricingSection() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="text-center text-muted-foreground mt-8"
         >
-          Join 1,000+ students already studying smarter
+          All payment methods accepted • 100% Secure • Trusted by 500+ students
         </motion.p>
       </div>
     </section>

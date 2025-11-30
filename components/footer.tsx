@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { Github, Twitter } from "lucide-react"
+import Image from "next/image"
+import { Github, Linkedin } from "lucide-react"
 
 export function Footer() {
   return (
@@ -7,34 +8,35 @@ export function Footer() {
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center">
-              <SearchIcon className="w-4 h-4 text-primary-foreground" />
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative">
+              <div className="absolute inset-0 bg-linear-to-br from-emerald-500/50 to-cyan-500/50 rounded-xl blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
+              <Image src="/logo.svg" alt="StudySearch Logo" width={32} height={32} className="relative w-8 h-8 transition-transform group-hover:scale-110" />
             </div>
-            <span className="text-lg font-semibold tracking-tight bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="text-xl font-bold tracking-tight bg-linear-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
               StudySearch
             </span>
           </Link>
 
           {/* Links */}
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
-            <Link href="#" className="hover:text-foreground transition-colors">
+            <Link href="/privacy" className="hover:text-foreground transition-colors">
               Privacy
             </Link>
-            <Link href="#" className="hover:text-foreground transition-colors">
+            <Link href="/terms" className="hover:text-foreground transition-colors">
               Terms
             </Link>
-            <Link href="#" className="hover:text-foreground transition-colors">
+            <Link href="/contact" className="hover:text-foreground transition-colors">
               Contact
             </Link>
           </div>
 
           {/* Social */}
           <div className="flex items-center gap-4">
-            <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-              <Twitter className="w-5 h-5" />
+            <Link href="https://www.linkedin.com/in/nithin-ms-365958256/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors" aria-label="LinkedIn">
+              <Linkedin className="w-5 h-5" />
             </Link>
-            <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="https://github.com/nithin3003" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors" aria-label="GitHub">
               <Github className="w-5 h-5" />
             </Link>
           </div>
@@ -47,19 +49,3 @@ export function Footer() {
     </footer>
   )
 }
-
-const SearchIcon = ({ className }: { className?: string }) => (
-  <svg
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="11" cy="11" r="8" />
-    <path d="m21 21-4.3-4.3" />
-  </svg>
-)

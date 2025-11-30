@@ -1,8 +1,10 @@
 "use server"
 
 import { Resend } from "resend"
+import { render } from "@react-email/render"
 import clientPromise from "@/lib/mongodb"
 import crypto from "crypto"
+import { WelcomeEmail } from "@/components/emails/WelcomeEmail"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -105,47 +107,22 @@ export async function submitWaitlist(email: string, referredBy?: string) {
       `,
     })
 
-    // Send user confirmation
+    // Send user confirmation with React Email template
+    const referralLink = `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}?ref=${referralCode}`
+    
+    const emailHtml = render(
+      WelcomeEmail({
+        userFirstname: "there",
+        referralCode,
+        referralLink,
+      })
+    )
+
     await resend.emails.send({
       from: "StudySearch <onboarding@resend.dev>",
       to: email,
       subject: "Welcome to the inner circle (Your 50% Code inside)",
-      html: `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #8b5cf6;">Hey!</h2>
-          <p>Thanks for joining the waitlist for StudySearch.</p>
-          <p>I'm building this because I got tired of having 20 tabs open just to find one good machine learning tutorial and the dataset to go with it.</p>
-          
-          <p><strong>Since you are here early, you are officially a Founding Member.</strong></p>
-          
-          <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 24px; border-radius: 12px; margin: 24px 0; color: white; text-align: center;">
-            <h3 style="margin: 0 0 12px 0; color: white;">🎉 Your Exclusive Founder Code</h3>
-            <div style="background: rgba(255,255,255,0.2); padding: 16px; border-radius: 8px; margin: 16px 0;">
-              <p style="margin: 0; font-size: 32px; font-weight: bold; letter-spacing: 4px;">FOUNDER50</p>
-            </div>
-            <p style="margin: 0; font-size: 14px; opacity: 0.95;">Use this when we launch in 14 days to get 50% off for life.</p>
-          </div>
-
-          <p style="margin-top: 24px;">Quick question: <strong>What is the one site you search the most? (YouTube or GitHub?)</strong></p>
-          <p>Hit reply and let me know—I read every email.</p>
-          
-          <div style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); padding: 24px; border-radius: 12px; margin: 24px 0; color: white;">
-            <h3 style="margin: 0 0 12px 0; color: white;">🎁 Bonus: Get Pro FREE (1 Year)!</h3>
-            <p style="margin: 0 0 16px 0; opacity: 0.95;">Refer 5 friends and unlock a full year of StudySearch Pro absolutely free!</p>
-            <div style="background: rgba(255,255,255,0.2); padding: 12px; border-radius: 8px; margin: 16px 0;">
-              <p style="margin: 0 0 8px 0; font-size: 12px; opacity: 0.9;">Your unique referral code:</p>
-              <p style="margin: 0; font-size: 24px; font-weight: bold; letter-spacing: 2px;">${referralCode}</p>
-            </div>
-            <p style="margin: 16px 0 0 0; font-size: 14px; opacity: 0.9;">Share your referral link:<br/>
-            <a href="${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}?ref=${referralCode}" style="color: white; text-decoration: underline;">
-              ${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}?ref=${referralCode}
-            </a>
-            </p>
-          </div>
-
-          <p style="color: #6b7280; margin-top: 24px;">Best,<br/>The StudySearch Team</p>
-        </div>
-      `,
+      html: emailHtml,
     })
 
     return {

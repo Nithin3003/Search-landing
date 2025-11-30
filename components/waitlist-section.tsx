@@ -8,6 +8,7 @@ import { ArrowRight, Loader2, CheckCircle, Mail, Share2, Copy, Check } from "luc
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { submitWaitlist } from "@/app/actions/waitlist"
+import { SurveyModal } from "./survey-modal"
 
 export function WaitlistSection() {
   const [email, setEmail] = useState("")
@@ -16,6 +17,8 @@ export function WaitlistSection() {
   const [referralCode, setReferralCode] = useState("")
   const [copied, setCopied] = useState(false)
   const [referredBy, setReferredBy] = useState<string | null>(null)
+  const [showSurvey, setShowSurvey] = useState(false)
+  const [submittedEmail, setSubmittedEmail] = useState("")
 
   useEffect(() => {
     // Check URL for referral code
@@ -40,7 +43,23 @@ export function WaitlistSection() {
         setStatus("success")
         setMessage(result.message)
         setReferralCode(result.referralCode || "")
+        setSubmittedEmail(email)
         setEmail("")
+        
+        // Track conversion
+        if (typeof window !== "undefined" && (window as any).gtag) {
+          (window as any).gtag("event", "signup", {
+            event_category: "engagement",
+            event_label: referredBy ? "referral_signup" : "direct_signup",
+          })
+        }
+        
+        // Show survey after 1 second
+        if (!result.alreadyExists) {
+          setTimeout(() => {
+            setShowSurvey(true)
+          }, 1000)
+        }
       } else {
         setStatus("error")
         setMessage(result.message)
@@ -103,7 +122,7 @@ export function WaitlistSection() {
             <p className="text-muted-foreground text-lg mb-2 max-w-xl mx-auto">
               Get early access + <strong>50% off for life</strong> with code <span className="text-accent font-mono font-bold">FOUNDER50</span>
             </p>
-            <p className="text-sm text-muted-foreground mb-8">Launch in 14 days. Lock in your discount now.</p>
+            <p className="text-sm text-muted-foreground mb-8">Get early access and exclusive benefits.</p>
 
             {referredBy && status !== "success" && (
               <motion.div
@@ -210,6 +229,9 @@ export function WaitlistSection() {
           </div>
         </motion.div>
       </div>
+
+      {/* Survey Modal */}
+      <SurveyModal isOpen={showSurvey} onClose={() => setShowSurvey(false)} email={submittedEmail} />
     </section>
   )
 }

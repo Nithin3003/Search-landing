@@ -8,9 +8,69 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "StudySearch - One Search Bar, Four Knowledge Sources",
-  description:
-    "Find YouTube tutorials, research papers, GitHub code, and Kaggle datasets - all in one unified search experience.",
+  title: {
+    default: 'StudySearch | The Unified Search Engine for Developers',
+    template: '%s | StudySearch',
+  },
+  
+  description: 'Stop tab switching. Search YouTube, GitHub, Google Scholar, and Kaggle simultaneously in one interface. The fastest way to find tutorials, code, papers, and datasets.',
+  
+  keywords: [
+    'StudySearch',
+    'unified search engine',
+    'developer tools',
+    'search youtube and github',
+    'search github and youtube together',
+    'machine learning resources',
+    'find kaggle datasets',
+    'programming tutorials',
+    'developer research tool',
+    'best search engine for programmers',
+    'code search engine',
+    'academic paper search',
+    'tutorial finder'
+  ],
+
+  authors: [{ name: 'Nithin MS' }],
+  creator: 'Nithin MS',
+  
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://studysearch.vercel.app',
+    title: 'StudySearch - One Search Bar, 4 Knowledge Sources',
+    description: 'Don\'t open 10 tabs. Find the Code (GitHub), the Video (YouTube), the Paper (Scholar), and the Data (Kaggle) in one click.',
+    siteName: 'StudySearch',
+    images: [
+      {
+        url: 'https://studysearch.vercel.app/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'StudySearch Interface Preview',
+      },
+    ],
+  },
+
+  twitter: {
+    card: 'summary_large_image',
+    title: 'StudySearch | Stop Tab Switching',
+    description: 'The Google for Developers. Search YouTube + GitHub + Scholar + Kaggle instantly.',
+    images: ['https://studysearch.vercel.app/og-image.jpg'],
+    creator: '@nithin3003',
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  
   generator: 'v0.app',
   icons: {
     icon: [
