@@ -49,9 +49,9 @@ export function FeatureGrid() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Meet Your All-in-One Study Hub</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">0 Tabs. 4 Sources. 10x Faster.</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Everything you need to learn, research, and build — in one place.
+            No more Cmd+T spamming. Video, Code, Papers, and Datasets side-by-side.
           </p>
         </motion.div>
 

@@ -99,10 +99,11 @@ export function WaitlistSection() {
               <Mail className="w-8 h-8 text-primary-foreground" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Ready to 10x Your Research Speed?</h2>
-            <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
-              Join our waitlist to get early access to StudySearch. Be the first to experience unified search.
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Join 500+ Developers Building Faster</h2>
+            <p className="text-muted-foreground text-lg mb-2 max-w-xl mx-auto">
+              Get early access + <strong>50% off for life</strong> with code <span className="text-accent font-mono font-bold">FOUNDER50</span>
             </p>
+            <p className="text-sm text-muted-foreground mb-8">Launch in 14 days. Lock in your discount now.</p>
 
             {referredBy && status !== "success" && (
               <motion.div

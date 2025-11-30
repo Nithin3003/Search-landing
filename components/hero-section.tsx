@@ -19,7 +19,7 @@ export function HeroSection() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/50 bg-card/50 backdrop-blur-sm mb-8"
         >
           <Sparkles className="w-4 h-4 text-accent" />
-          <span className="text-sm text-muted-foreground">New: AI Recommendations ✨</span>
+          <span className="text-sm text-muted-foreground">&quot;The Google for Developers&quot; — Joining 500+ early users</span>
         </motion.div>
 
         {/* Headline */}
@@ -29,12 +29,12 @@ export function HeroSection() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight mb-6"
         >
-          <span className="bg-gradient-to-b from-foreground to-muted-foreground bg-clip-text text-transparent">
-            Stop Juggling Multiple Tabs.
+          <span className="bg-linear-to-b from-foreground to-muted-foreground bg-clip-text text-transparent">
+            Stop Tab Switching.
           </span>
           <br />
-          <span className="bg-gradient-to-r from-accent via-chart-2 to-accent bg-clip-text text-transparent">
-            Search Smarter.
+          <span className="bg-linear-to-r from-accent via-chart-2 to-accent bg-clip-text text-transparent">
+            Start Building.
           </span>
         </motion.h1>
 
@@ -45,8 +45,7 @@ export function HeroSection() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
         >
-          Find YouTube tutorials, research papers, GitHub code, and Kaggle datasets — all in one unified search
-          experience.
+          The unified search engine for developers. Search YouTube, GitHub, Google Scholar, and Kaggle in one keystroke.
         </motion.p>
 
         {/* CTAs */}
@@ -58,7 +57,7 @@ export function HeroSection() {
         >
           <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8" asChild>
             <Link href="#waitlist">
-              Get Early Access
+              Join Waitlist & Get 50% Off
               <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </Button>
@@ -76,10 +75,10 @@ export function HeroSection() {
         >
           {/* Central Search Bar */}
           <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute inset-0 bg-gradient-to-r from-accent/50 via-chart-2/50 to-accent/50 rounded-2xl blur-xl opacity-50 animate-pulse-glow" />
+            <div className="absolute inset-0 bg-linear-to-r from-accent/50 via-chart-2/50 to-accent/50 rounded-2xl blur-xl opacity-50 animate-pulse-glow" />
             <div className="relative bg-card border border-border/50 rounded-2xl p-4 backdrop-blur-sm">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-chart-2 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-linear-to-br from-accent to-chart-2 flex items-center justify-center">
                   <Search className="w-5 h-5 text-primary-foreground" />
                 </div>
                 <div className="flex-1">
@@ -126,7 +125,7 @@ function SourceIcon({
       className="flex flex-col items-center gap-2 group"
     >
       <div
-        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}
+        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-linear-to-br ${color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}
       >
         <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
       </div>
